@@ -1,0 +1,12 @@
+<div class="input-container">
+    <input 
+      [(ngModel)]="nuevaTarea" 
+      placeholder="Escriba una Tarea"
+      (keyup.enter)="agregar()">
+    <button 
+      (click)="agregar()"
+      [disabled]="!esValido"
+      class="btn-agregar">
+      Agregar
+    </button>
+</div>

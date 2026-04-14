@@ -1,0 +1,16 @@
+<div class="container">
+  <h1>📓Lista Tareas</h1>
+  <div class="stats">
+    <p class="total-tareas">Total tareas: {{ totalTareas }}</p>
+  </div>
+  <app-task-input (tareaAgregada)="agregarTarea($event)"></app-task-input>
+  <div *ngIf="totalTareas === 0" class="sin-tareas">
+    <p>✨ No hay tareas registradas</p>
+  </div>
+  <app-task-list 
+    *ngIf="totalTareas > 0"
+    [tareas]="tareas"
+    (tareaEliminada)="eliminarTarea($event)"
+    (tareaCompletada)="marcarCompletada($event)">
+  </app-task-list>
+</div>

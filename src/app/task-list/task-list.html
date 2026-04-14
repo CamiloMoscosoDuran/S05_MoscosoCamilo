@@ -1,0 +1,18 @@
+<ul class="task-list">
+    <li *ngFor="let tarea of tareas" class="task-item" [class.completada]="tarea.completada">
+        <div class="task-content">
+            <input 
+                type="checkbox" 
+                [checked]="tarea.completada"
+                (change)="marcarCompletada(tarea.id)"
+                class="task-checkbox">
+            <span class="task-nombre">{{ tarea.nombre }}</span>
+        </div>
+        <button 
+            (click)="eliminar(tarea.id)"
+            class="btn-eliminar"
+            title="Eliminar tarea">
+            🗑️
+        </button>
+    </li>
+</ul>
